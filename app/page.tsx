@@ -1,64 +1,115 @@
-import Image from "next/image";
+"use client";
+
+import Link from "next/link";
+import { motion } from "framer-motion";
+
+const heroWords = ["Ace", "Your", "Next", "Interview"];
+const features = [
+  {
+    title: "Voice recognition",
+    body: "Answer naturally with your voice using the Web Speech API with instant live transcription.",
+  },
+  {
+    title: "AI evaluation",
+    body: "Gemini reviews each answer for clarity, confidence, completeness, and structure.",
+  },
+  {
+    title: "Instant feedback",
+    body: "Get a score, filler-word analysis, missing points, and a polished model answer in seconds.",
+  },
+];
 
 export default function Home() {
   return (
-    <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex flex-1 w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the page.tsx file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
+    <div className="relative min-h-screen">
+      <main className="mx-auto flex min-h-screen max-w-6xl flex-col px-4 pb-20 pt-16 sm:px-8 sm:pt-24">
+        <motion.section
+          initial={{ opacity: 0, y: 24 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.7, ease: "easeOut" }}
+          className="glass-card shimmer-border relative overflow-hidden rounded-[2rem] px-6 py-18 text-center sm:px-12 sm:py-24"
+        >
+          <div
+            className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_top,rgba(99,102,241,0.18),transparent_40%),radial-gradient(circle_at_80%_20%,rgba(217,70,239,0.12),transparent_28%)]"
+            aria-hidden
+          />
+          <div className="relative mx-auto max-w-3xl space-y-7">
+            <motion.p
+              initial={{ opacity: 0, y: 12 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ delay: 0.1, duration: 0.45 }}
+              className="text-sm font-semibold uppercase tracking-[0.28em] text-indigo-300"
             >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
+              VoicePrep AI
+            </motion.p>
+
+            <h1 className="text-4xl font-bold tracking-tight text-white sm:text-5xl lg:text-7xl">
+              {heroWords.map((word, index) => (
+                <motion.span
+                  key={word}
+                  initial={{ opacity: 0, y: 20, filter: "blur(10px)" }}
+                  animate={{ opacity: 1, y: 0, filter: "blur(0px)" }}
+                  transition={{
+                    delay: 0.18 + index * 0.12,
+                    duration: 0.55,
+                    ease: "easeOut",
+                  }}
+                  className="mr-[0.32em] inline-block"
+                >
+                  {word}
+                </motion.span>
+              ))}
+            </h1>
+
+            <motion.p
+              initial={{ opacity: 0, y: 16 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ delay: 0.55, duration: 0.5 }}
+              className="mx-auto max-w-2xl text-lg leading-8 text-gray-300 sm:text-xl"
             >
-              Learning
-            </a>{" "}
-            center.
-          </p>
-        </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={16}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
-        </div>
+              Practice with AI. Get real feedback. Land the job.
+            </motion.p>
+
+            <motion.div
+              initial={{ opacity: 0, scale: 0.96 }}
+              animate={{ opacity: 1, scale: 1 }}
+              transition={{ delay: 0.7, duration: 0.45 }}
+              className="pt-3"
+            >
+              <Link
+                href="/interview"
+                className="button-premium inline-flex items-center justify-center rounded-2xl bg-indigo-500 px-8 py-3.5 text-sm font-semibold text-white hover:bg-indigo-400"
+              >
+                Start Practicing Free
+              </Link>
+            </motion.div>
+          </div>
+        </motion.section>
+
+        <motion.section
+          initial="hidden"
+          animate="visible"
+          variants={{
+            hidden: {},
+            visible: { transition: { staggerChildren: 0.12, delayChildren: 0.75 } },
+          }}
+          className="mt-16 grid gap-6 md:grid-cols-3"
+        >
+          {features.map((card) => (
+            <motion.article
+              key={card.title}
+              variants={{
+                hidden: { opacity: 0, y: 24 },
+                visible: { opacity: 1, y: 0 },
+              }}
+              transition={{ duration: 0.45, ease: "easeOut" }}
+              className="glass-card rounded-3xl p-6 transition-all duration-300 hover:-translate-y-1 hover:border-white/15"
+            >
+              <h2 className="text-lg font-semibold text-white">{card.title}</h2>
+              <p className="mt-3 text-sm leading-7 text-gray-400">{card.body}</p>
+            </motion.article>
+          ))}
+        </motion.section>
       </main>
     </div>
   );
